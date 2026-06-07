@@ -1,0 +1,323 @@
+/* ================================================================
+   DELTA ERP — Система тем (светлая / тёмная)
+
+   Светлая тема — по умолчанию через CSS-переменные.
+   Тёмная тема  — класс `dark` на <html>.
+
+   Переменные используются напрямую там, где возможно.
+   Для scoped-стилей компонентов применяются overrides
+   с `html.dark .classname` (специфичность 0,2,1 > scoped 0,2,0).
+   ================================================================ */
+
+/* ── Размер шрифта (атрибут data-font на <html>) ──────────────── */
+/* По умолчанию — normal (15px)                                    */
+:root {
+    --font-base:  15px;
+    --font-sm:    13px;
+    --font-lg:    18px;
+    --font-h1:    1.7rem;
+    --font-h2:    1.25rem;
+    --font-h3:    1.05rem;
+}
+
+html[data-font="small"] {
+    --font-base:  13px;
+    --font-sm:    11px;
+    --font-lg:    15px;
+    --font-h1:    1.45rem;
+    --font-h2:    1.1rem;
+    --font-h3:    0.95rem;
+}
+
+html[data-font="large"] {
+    --font-base:  17px;
+    --font-sm:    15px;
+    --font-lg:    21px;
+    --font-h1:    2rem;
+    --font-h2:    1.45rem;
+    --font-h3:    1.2rem;
+}
+
+/* Применяем переменные ко всем ключевым элементам */
+body                          { font-size: var(--font-base); }
+h1                            { font-size: var(--font-h1); }
+h2                            { font-size: var(--font-h2); }
+h3                            { font-size: var(--font-h3); }
+input, select, textarea,
+button, label, td, th, a, li  { font-size: var(--font-base); }
+small, .text-sm, .card-label,
+.info-label, .detail-label,
+.role-chip, .mat-rest          { font-size: var(--font-sm); }
+
+/* ── CSS-переменные: светлая тема ──────────────────────────────── */
+:root {
+    --c-bg:          #f1f5f9;
+    --c-card:        #ffffff;
+    --c-card-alt:    #f8fafc;
+    --c-border:      #e2e8f0;
+    --c-input:       #ffffff;
+    --c-text:        #1e293b;
+    --c-text-sub:    #64748b;
+    --c-text-muted:  #94a3b8;
+    --c-hover:       #f1f5f9;
+    --c-shadow:      rgba(0, 0, 0, 0.08);
+    --c-skel-a:      #f1f5f9;
+    --c-skel-b:      #e2e8f0;
+    --c-overlay:     rgba(0, 0, 0, 0.5);
+}
+
+/* ── CSS-переменные: тёмная тема ───────────────────────────────── */
+html.dark {
+    --c-bg:          #0f172a;
+    --c-card:        #1e293b;
+    --c-card-alt:    #263548;
+    --c-border:      #334155;
+    --c-input:       #0f172a;
+    --c-text:        #f1f5f9;
+    --c-text-sub:    #94a3b8;
+    --c-text-muted:  #475569;
+    --c-hover:       #263548;
+    --c-shadow:      rgba(0, 0, 0, 0.35);
+    --c-skel-a:      #1e293b;
+    --c-skel-b:      #263548;
+    --c-overlay:     rgba(0, 0, 0, 0.7);
+}
+
+/* ── Плавный переход при смене темы ───────────────────────────── */
+body,
+.card, .chart-card, .project-card, .modal-content,
+.card-body, .card-actions, .add-mat-form, .op-form,
+.login-card, .login-page,
+.detail-body, .mat-list-row,
+input, select, textarea, button {
+    transition:
+        background-color 0.25s ease,
+        color            0.25s ease,
+        border-color     0.25s ease;
+}
+
+/* ── Base ─────────────────────────────────────────────────────── */
+body {
+    background: var(--c-bg);
+    color:      var(--c-text);
+}
+
+/* ── Страницы (.dashboard, .projects-page, и т.д.) ───────────── */
+html.dark .dashboard,
+html.dark .projects-page,
+html.dark [class$="-view"],
+html.dark [class$="-page"] {
+    background: var(--c-bg);
+    color:      var(--c-text);
+}
+
+html.dark .top-bar h1,
+html.dark h1, html.dark h2, html.dark h3 {
+    color: var(--c-text);
+}
+
+/* ── Поиск / фильтры ──────────────────────────────────────────── */
+html.dark .search-input,
+html.dark .status-filter,
+html.dark .controls input,
+html.dark .controls select {
+    background:   var(--c-input);
+    color:        var(--c-text);
+    border-color: var(--c-border);
+}
+
+/* ── Все input / select / textarea ────────────────────────────── */
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea {
+    background:   var(--c-input) !important;
+    color:        var(--c-text)  !important;
+    border-color: var(--c-border) !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: var(--c-text-muted);
+}
+
+/* ── Dashboard: stat-карточки ─────────────────────────────────── */
+html.dark .card {
+    background: var(--c-card);
+    box-shadow: 0 4px 20px var(--c-shadow);
+}
+
+html.dark .card-label  { color: var(--c-text-sub); }
+
+/* skeleton */
+html.dark .skeleton-card,
+html.dark .skeleton-chart {
+    background: linear-gradient(
+        90deg,
+        var(--c-skel-a) 25%,
+        var(--c-skel-b) 50%,
+        var(--c-skel-a) 75%
+    );
+    background-size: 200% 100%;
+}
+
+/* ── Dashboard: graph-карточки ────────────────────────────────── */
+html.dark .chart-card {
+    background: var(--c-card);
+    box-shadow: 0 4px 20px var(--c-shadow);
+}
+
+html.dark .chart-card h2 { color: var(--c-text); }
+
+/* ── Проекты: карточки ────────────────────────────────────────── */
+html.dark .project-card {
+    background: var(--c-card);
+    box-shadow: 0 2px 12px var(--c-shadow);
+}
+
+/* Синяя шапка карточки — намеренно оставляем синей в обеих темах */
+
+html.dark .card-body      { background: var(--c-card); }
+
+html.dark .info-row       { border-color: var(--c-border); }
+html.dark .info-label     { color: var(--c-text-sub); }
+html.dark .info-value     { color: var(--c-text); }
+
+html.dark .card-actions   { background: var(--c-card-alt); border-color: var(--c-border); }
+
+/* ── Пустые состояния ─────────────────────────────────────────── */
+html.dark .empty-state    { color: var(--c-text-sub); }
+html.dark .empty-icon     { opacity: 0.6; }
+
+/* ── Модальные окна ───────────────────────────────────────────── */
+html.dark .modal-content {
+    background: var(--c-card);
+    color:      var(--c-text);
+}
+
+html.dark .modal-content h2 { color: var(--c-text); }
+
+html.dark .detail-body        { background: var(--c-card); }
+html.dark .detail-row         { border-color: var(--c-border); }
+html.dark .detail-label       { color: var(--c-text-sub); }
+html.dark .detail-value       { color: var(--c-text); }
+
+/* ── Материалы в модалке ──────────────────────────────────────── */
+html.dark .mat-list           { border-color: var(--c-border); }
+html.dark .mat-list-row       {
+    background:  var(--c-card);
+    border-color: var(--c-border);
+}
+html.dark .mat-list-row:hover { background: var(--c-hover); }
+html.dark .mat-name           { color: var(--c-text); }
+html.dark .mat-rest           { color: #60a5fa; }
+html.dark .mat-empty          { color: var(--c-text-muted); }
+html.dark .mat-section-title  { color: var(--c-text-sub); }
+
+html.dark .add-mat-form,
+html.dark .op-form            { background: var(--c-card-alt); }
+
+html.dark .btn-add-mat {
+    background:   var(--c-card-alt);
+    color:        #60a5fa;
+    border-color: var(--c-border);
+}
+html.dark .btn-add-mat:hover  { background: var(--c-hover); opacity: 1; }
+
+html.dark .op-tab {
+    background:   var(--c-card);
+    color:        var(--c-text-sub);
+    border-color: var(--c-border);
+}
+html.dark .op-tab:hover { border-color: #60a5fa; color: #60a5fa; opacity: 1; }
+html.dark .op-tab.active { background: #1d4ed8; color: white; border-color: #1d4ed8; }
+
+html.dark .field-error   { color: #f87171; }
+html.dark .select-label  { color: var(--c-text-sub); }
+
+/* ── Кнопки cancel / вторичные ───────────────────────────────── */
+html.dark .btn-cancel,
+html.dark .btn-cancel-sm {
+    background: var(--c-card-alt);
+    color:      var(--c-text);
+}
+
+/* ── Toast-уведомления (остаются цветными) ────────────────────── */
+
+/* ── Логин ────────────────────────────────────────────────────── */
+html.dark .login-page { background: #020617; }
+html.dark .login-card {
+    background: var(--c-card);
+    color:      var(--c-text);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+html.dark .login-card h1 { color: var(--c-text); }
+
+/* ── Разделитель и второстепенные элементы ────────────────────── */
+html.dark .divider { background: var(--c-border); }
+
+/* ── Sidebar в тёмной теме ────────────────────────────────────── */
+html.dark .sidebar { background: #020617; }
+
+/* ── Аналитика ────────────────────────────────────────────────── */
+html.dark .analytics-card,
+html.dark .workload-card,
+html.dark .forecast-card,
+html.dark .priority-card,
+html.dark .benchmark-card,
+html.dark [class*="-card"]:not(.router-link-active) {
+    background: var(--c-card);
+    color:      var(--c-text);
+    box-shadow: 0 4px 20px var(--c-shadow);
+}
+
+html.dark table  { color: var(--c-text); }
+html.dark th     { color: var(--c-text-sub); border-color: var(--c-border); }
+html.dark td     { border-color: var(--c-border); }
+html.dark tr:hover td { background: var(--c-hover); }
+
+html.dark .table-wrap { border-color: var(--c-border); }
+
+/* ── Бухгалтерия / документы / логистика ─────────────────────── */
+html.dark .section-card,
+html.dark .list-card,
+html.dark .doc-card,
+html.dark .logistics-card,
+html.dark .contract-card,
+html.dark .salary-card,
+html.dark .budget-card,
+html.dark .transaction-card {
+    background: var(--c-card);
+    color:      var(--c-text);
+}
+
+/* ── Строки списков (accounting, logistics и т.д.) ────────────── */
+html.dark .list-row,
+html.dark .table-row,
+html.dark .data-row {
+    border-color: var(--c-border);
+    color:        var(--c-text);
+}
+html.dark .list-row:hover,
+html.dark .table-row:hover { background: var(--c-hover); }
+
+html.dark .label, html.dark .row-label  { color: var(--c-text-sub); }
+html.dark .value, html.dark .row-value  { color: var(--c-text); }
+
+/* ── Бейджи статусов — не меняем цвет, только усиливаем контраст */
+html.dark .status-badge { filter: brightness(1.1); }
+
+/* ── Tabs / pills ─────────────────────────────────────────────── */
+html.dark .tab-bar, html.dark .tabs {
+    background:   var(--c-card-alt);
+    border-color: var(--c-border);
+}
+html.dark .tab {
+    color: var(--c-text-sub);
+}
+html.dark .tab.active, html.dark .tab:hover { color: var(--c-text); }
+
+/* ── Скроллбар (Chrome/Edge) ──────────────────────────────────── */
+html.dark ::-webkit-scrollbar       { width: 6px; height: 6px; }
+html.dark ::-webkit-scrollbar-track { background: var(--c-bg); }
+html.dark ::-webkit-scrollbar-thumb { background: var(--c-border); border-radius: 3px; }
+html.dark ::-webkit-scrollbar-thumb:hover { background: var(--c-text-muted); }

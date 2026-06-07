@@ -1,0 +1,15 @@
+@import './base.css';
+
+/* Сбрасываем стили стартового шаблона Vue — они конфликтуют с нашим лейаутом */
+#app {
+    height: 100%;
+    font-weight: normal;
+}
+
+/* Группа кнопок в правой части top-bar (Excel + Добавить) */
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}

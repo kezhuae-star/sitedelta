@@ -1,0 +1,195 @@
+/*
+ * Глобальные адаптивные стили.
+ * Используем !important, чтобы перекрыть scoped-стили компонентов.
+ * Брейкпоинты: ≥1024px — десктоп, 768–1023px — планшет, <768px — мобайл.
+ */
+
+/* ================================================================
+   ПЛАНШЕТ  (768–1023px)
+   ================================================================ */
+@media (max-width: 1023px) {
+
+    /* Уменьшаем боковые отступы на страницах */
+    .dashboard,
+    .projects-page,
+    [class$="-view"],
+    [class$="-page"] {
+        padding: 28px !important;
+    }
+
+    /* Сетка карточек дашборда: 4 → 2 */
+    .cards {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    /* Модальные окна чуть у́же */
+    .modal-content {
+        width: min(680px, 92vw) !important;
+        max-width: 92vw !important;
+    }
+}
+
+/* ================================================================
+   МОБАЙЛ  (< 768px)
+   ================================================================ */
+@media (max-width: 767px) {
+
+    /* ----- Страницы ----- */
+    .dashboard,
+    .projects-page,
+    [class$="-view"],
+    [class$="-page"] {
+        padding: 16px !important;
+    }
+
+    /* ----- Шапки страниц (.top-bar) ----- */
+    .top-bar {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .top-bar h1 {
+        font-size: 20px !important;
+        line-height: 1.2 !important;
+    }
+
+    /* Кнопки «Добавить» во весь ряд */
+    .top-bar > button,
+    .btn-add,
+    .refresh-btn {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+
+    /* ----- Строка фильтров/поиска (.controls) ----- */
+    .controls {
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+
+    .search-input,
+    .status-filter,
+    .controls select,
+    .controls input {
+        width: 100% !important;
+    }
+
+    /* ----- Карточки дашборда: 2 → 1 ----- */
+    .cards {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    /* ----- Графики стопкой ----- */
+    .charts-row {
+        flex-direction: column !important;
+        gap: 16px !important;
+    }
+
+    /* ----- Карточки объектов ----- */
+    .card-actions {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    .card-actions > button {
+        flex: 1 1 calc(50% - 4px) !important;
+        text-align: center !important;
+    }
+
+    /* ----- Модальные окна ----- */
+    .modal-content {
+        width: 92vw !important;
+        max-width: 92vw !important;
+        max-height: 88vh !important;
+        padding: 20px !important;
+        border-radius: 12px !important;
+    }
+
+    /* Материальная большая модалка */
+    .materials-mgmt-modal {
+        width: 92vw !important;
+    }
+
+    /* ----- Двухколоночные формы → одна колонка ----- */
+    .form-row {
+        grid-template-columns: 1fr !important;
+    }
+
+    .form-row-3 {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* ----- Инфо-строки в карточках (label min-width) ----- */
+    .info-label,
+    .detail-label {
+        min-width: 110px !important;
+        font-size: 13px !important;
+    }
+
+    /* ----- Таблицы материалов (горизонтальный скролл) ----- */
+    .mat-list {
+        overflow-x: auto !important;
+    }
+
+    .mat-list-header,
+    .mat-list-row {
+        min-width: 520px !important;
+    }
+
+    /* ----- Вкладки операций (сжимаем) ----- */
+    .op-tabs {
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+    }
+
+    .op-tab {
+        flex: 1 1 calc(50% - 3px) !important;
+        font-size: 12px !important;
+        padding: 7px 8px !important;
+    }
+
+    /* ----- Аналитика: таблицы и сетки ----- */
+    .analytics-grid,
+    .forecast-grid,
+    .workload-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* ----- Логистика, бухгалтерия и т.д. — строки таблиц в скролл ----- */
+    .table-wrap,
+    .transactions-table,
+    .logistics-table {
+        overflow-x: auto !important;
+    }
+
+    /* ----- Скрываем лишние колонки в мобайл-таблицах ----- */
+    .col-hide-mobile {
+        display: none !important;
+    }
+
+    /* ----- Кнопки действий у задач/записей ----- */
+    .actions-row,
+    .row-actions {
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+    }
+
+    /* ----- Размер заголовков ----- */
+    h1 { font-size: 22px !important; }
+    h2 { font-size: 18px !important; }
+
+    /* ----- input/select/textarea — минимальная высота для пальца ----- */
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+        min-height: 44px !important;
+        font-size: 16px !important; /* предотвращает zoom на iOS */
+    }
+
+    button:not(.hamburger):not(.logout) {
+        min-height: 40px !important;
+    }
+}
